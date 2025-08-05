@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Prescriptions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Prescriptions</h2>
+    <table border="1">
+        <tr>
+            <th>Prescription ID</th><th>Medicine</th><th>Dosage</th><th>Date</th><th>Dentist</th>
+        </tr>
+        {% for item in data %}
+            <tr>
+                <td>{{ item.prescription_id }}</td>
+                <td>{{ item.medication_name }}</td>
+                <td>{{ item.dosage }}</td>
+                <td>{{ item.prescribed_date }}</td>
+                <td>{{ item.dentist_name }}</td>
+            </tr>
+        {% endfor %}
+
+    </table>
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</body>
+</html>

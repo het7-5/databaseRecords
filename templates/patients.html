@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patients</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>All Patients with Appointments</h2>
+    <table border="1">
+        <tr>
+            <th>Patient ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Appointment</th>
+        </tr>
+        {% for p in patients %}
+        <tr>
+            <td>{{ p.PatientId }}</td>
+            <td>{{ p.FirstName }} {{ p.LastName }}</td>
+            <td>{{ p.PhoneNumber }}</td>
+            <td>{{ p.Email }}</td>
+            <td>{{ p.AppointmentDetails }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="/">Back</a>
+</body>
+</html>

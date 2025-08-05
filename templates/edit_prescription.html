@@ -1,0 +1,27 @@
+<!-- templates/edit_prescription.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Prescription</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h2>Edit Prescription</h2>
+
+    <form action="{{ url_for('dentist_update_prescription') }}" method="POST">
+        <input type="hidden" name="prescription_id" value="{{ prescription.prescription_id }}">
+
+        <label for="medicine_name">Medicine Name:</label>
+        <input type="text" id="medicine_name" name="medicine_name" value="{{ prescription.medication_name }}" required><br><br>
+
+        <label for="dosage">Dosage:</label>
+        <input type="text" id="dosage" name="dosage" value="{{ prescription.dosage }}" required><br><br>
+
+        <button type="submit">Update Prescription</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('view_data', view_name='DentistPrescriptions') }}">Cancel</a>
+</body>
+</html>

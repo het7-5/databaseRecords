@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Write Prescription - Dental Clinics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<form method="POST" action="{{ url_for('write_prescription') }}">
+    <label for="patient_id">Select Patient:</label>
+    <select name="patient_id" required>
+        {% for patient in patients %}
+            <option value="{{ patient.patient_id }}">
+                {{ patient.first_name }} {{ patient.last_name }} (ID: {{ patient.patient_id }})
+            </option>
+        {% endfor %}
+    </select>
+
+    <label for="medication_name">Medicine Name:</label>
+    <input type="text" name="medication_name" required>
+
+    <label for="dosage">Dosage:</label>
+    <input type="text" name="dosage" required>
+
+    <button type="submit">Submit Prescription</button>
+</form>
+
